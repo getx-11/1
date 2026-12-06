@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سفراء الجودة - التوزيعة الأسبوعية الجديدة</title>
+    
+    <!-- استدعاء خطوط جوجل العربية الفاخرة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- استدعاء مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- استدعاء مكتبة أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- إعدادات Tailwind المخصصة للألوان الذهبية والخطوط -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: {
+                            black: '#050505',
+                            obsidian: '#0B0B0D',
+                            card: '#121215',
+                            surface: '#18181D',
+                            gold: '#D4AF37',
+                            goldLight: '#F9E79F',
+                            goldBright: '#FFF3B0',
+                            goldDark: '#9A7018',
+                            bronze: '#7A540E'
+                        }
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 35px rgba(212, 175, 55, 0.16), inset 0 1px 0 rgba(255, 243, 176, 0.15)',
+                        'gold-hover': '0 20px 45px -10px rgba(212, 175, 55, 0.32), 0 0 20px rgba(212, 175, 55, 0.18)',
+                        'gold-medal': '0 8px 25px rgba(212, 175, 55, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- تنسيقات متقدمة للأنيميشن الفاخر، الذهب المعدني، الـ 3D والطباعة -->
+    <style>
+        :root {
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #050505;
+            color: #F8F8FA;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* خلفية الهالات الضوئية المتدرجة التفاعلية */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: 
+                radial-gradient(900px circle at var(--mouse-x) var(--mouse-y), rgba(212, 175, 55, 0.085), transparent 45%),
+                radial-gradient(circle at 12% 18%, rgba(212, 175, 55, 0.09) 0%, transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(170, 130, 32, 0.08) 0%, transparent 45%),
+                linear-gradient(180deg, #050505 0%, #0A0A0C 50%, #050505 100%);
+            pointer-events: none;
+            transition: background 0.15s ease-out;
+        }
+
+        /* شبكة هندسية خفيفة في الخلفية */
+        .luxury-grid-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image: 
+                linear-gradient(to right, rgba(212, 175, 55, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(212, 175, 55, 0.035) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+            pointer-events: none;
+        }
+
+        /* كانفاس الجزيئات الذهبية المتلألئة */
+        #gold-particles-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* تدرج النص الذهبي المعدني المتحرك (Liquid Gold Shimmer) */
+        .gold-gradient-text {
+            background: linear-gradient(
+                110deg,
+                #AA8220 0%,
+                #D4AF37 22%,
+                #FFF3B0 45%,
+                #D4AF37 68%,
+                #9A7018 100%
+            );
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldTextShimmer 6s linear infinite;
+        }
+
+        @keyframes goldTextShimmer {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+
+        /* خلفية ذهبية معدنية للأزرار والشارات مع وميض عابر */
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 45%, #9A7018 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .gold-gradient-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transform: skewX(-25deg);
+            transition: left 0.65s ease;
+        }
+        .gold-gradient-bg:hover::after {
+            left: 160%;
+        }
+        .gold-gradient-bg:hover {
+            background: linear-gradient(135deg, #FFF3B0 0%, #E0BC48 45%, #AA8220 100%);
+        }
+
+        /* خط فاصل ذهبي متوهج */
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.55) 50%, transparent 100%);
+        }
+
+        /* تصميم زجاجي فاخر متعدد الطبقات (Ultra-Luxury Glassmorphism) */
+        .glass-panel {
+            background: linear-gradient(145deg, rgba(22, 22, 26, 0.86) 0%, rgba(12, 12, 15, 0.92) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(212, 175, 55, 0.24);
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.65),
+                inset 0 1px 0 0 rgba(255, 243, 176, 0.16);
+        }
+
+        /* حاوية البطاقة ثلاثية الأبعاد */
+        .team-card-wrapper {
+            perspective: 1100px;
+        }
+
+        /* بطاقة السفراء التفاعلية مع Spotlight وحدود متوهجة */
+        .team-card {
+            position: relative;
+            background: linear-gradient(160deg, rgba(28, 28, 34, 0.92) 0%, rgba(15, 15, 19, 0.96) 100%);
+            border-radius: 1.15rem;
+            padding: 1.5px; /* سمك الإطار المتحرك */
+            transform-style: preserve-3d;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        /* الإطار الذهبي المتحرك عند التمرير (Animated Conic Border) */
+        .team-card::before {
+            content: '';
+            position: absolute;
+            inset: -50%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                rgba(212, 175, 55, 0.18) 90deg,
+                #FFF3B0 180deg,
+                #D4AF37 220deg,
+                rgba(212, 175, 55, 0.15) 300deg,
+                transparent 360deg
+            );
+            opacity: 0.35;
+            transition: opacity 0.4s ease;
+            animation: rotateConicBorder 5s linear infinite;
+            z-index: 0;
+        }
+
+        .team-card:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes rotateConicBorder {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* المحتوى الداخلي للبطاقة فوق الإطار */
+        .team-card-inner {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(165deg, #17171C 0%, #0E0E12 100%);
+            border-radius: calc(1.15rem - 1.5px);
+            height: 100%;
+            padding: 1.25rem;
+            overflow: hidden;
+        }
+
+        /* بقعة الضوء الذهبية التي تتبع مؤشر الماوس داخل البطاقة */
+        .card-spotlight {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            background: radial-gradient(
+                360px circle at var(--card-x, 50%) var(--card-y, 50%),
+                rgba(212, 175, 55, 0.18),
+                rgba(255, 243, 176, 0.05) 40%,
+                transparent 75%
+            );
+            z-index: 2;
+        }
+
+        .team-card:hover .card-spotlight {
+            opacity: 1;
+        }
+
+        /* أنيميشن الدخول المتتابع (Staggered Entrance) */
+        @keyframes cardEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(26px) scale(0.96);
+                filter: blur(4px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        .animate-stagger {
+            opacity: 0;
+            animation: cardEntrance 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* وسام قائد الفريق (Leader Medal) */
+        .leader-medal {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.22) 0%, rgba(154, 112, 24, 0.12) 100%);
+            border: 1px solid rgba(255, 243, 176, 0.45);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #242429;
+            border-radius: 4px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        /* تنسيقات خاصة بالطباعة وتصدير PDF */
+        @media print {
+            body {
+                background: #FFFFFF !important;
+                color: #000000 !important;
+            }
+            .no-print, .ambient-bg, .luxury-grid-overlay, #gold-particles-canvas, .card-spotlight {
+                display: none !important;
+            }
+            .glass-panel, .building-card, .team-card, .team-card-inner {
+                background: #FFFFFF !important;
+                border: 1px solid #BBBBBB !important;
+                box-shadow: none !important;
+                color: #000000 !important;
+                break-inside: avoid;
+                transform: none !important;
+                animation: none !important;
+                opacity: 1 !important;
+                filter: none !important;
+            }
+            .team-card::before {
+                display: none !important;
+            }
+            .gold-gradient-text {
+                -webkit-text-fill-color: #7A540E !important;
+                color: #7A540E !important;
+                animation: none !important;
+            }
+            .room-badge {
+                border: 1px solid #000000 !important;
+                background: #F3F3F3 !important;
+                color: #000000 !important;
+            }
+            .prev-badge {
+                color: #444444 !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-royal-gold selection:text-royal-black">
+
+    <!-- طبقات الخلفية المتحركة الفاخرة -->
+    <div class="ambient-bg" id="ambient-bg"></div>
+    <div class="luxury-grid-overlay"></div>
+    <canvas id="gold-particles-canvas"></canvas>
+
+    <!-- حاوية الإشعارات المنبثقة (Toast) -->
+    <div id="toast-container" class="fixed bottom-6 left-6 z-50 flex flex-col gap-3 pointer-events-none no-print"></div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 relative z-10">
+
+        <!-- رأس الصفحة الفاخر (Header) -->
+        <header class="glass-panel rounded-3xl p-6 sm:p-9 mb-8 relative overflow-hidden animate-stagger" style="animation-delay: 0.05s;">
+            <!-- هالات ضوئية داخلية -->
+            <div class="absolute -top-28 -left-28 w-80 h-80 bg-royal-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-28 -right-24 w-72 h-72 bg-royal-goldDark/15 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-7 relative z-10">
+                <div class="space-y-3">
+                    <!-- شارات الاعتماد ووسام القائد -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-royal-gold/15 border border-royal-gold/45 text-royal-goldLight text-xs sm:text-sm font-bold shadow-sm">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-royal-gold"></i>
+                            <span>التوزيعة الأسبوعية الرسمية المعتمدة</span>
+                        </div>
+                        <div class="leader-medal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-royal-goldBright text-xs sm:text-sm font-extrabold">
+                            <i data-lucide="crown" class="w-4 h-4 text-royal-gold"></i>
+                            <span>اعتماد قائد الفريق (Leader)</span>
+                        </div>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black gold-gradient-text tracking-tight leading-tight py-1">
+                        سفراء الجودة - التوزيعة الأسبوعية
+                    </h1>
+                    <p class="text-gray-300/90 text-sm sm:text-base max-w-2xl leading-relaxed">
+                        الجدول الرسمي الموحد والملزم لجميع سفراء الجودة لهذا الأسبوع، تم تصميمه وتدقيقه بعناية لضمان عدم تكرار أي سفير في نفس مبنى الأسبوع الماضي.
+                    </p>
+                </div>
+
+                <!-- بطاقات الإحصائيات الملكية -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+                    <div class="group bg-royal-surface/90 hover:bg-royal-surface border border-royal-gold/30 hover:border-royal-gold rounded-2xl p-3.5 sm:p-4 text-center transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                        <div class="w-9 h-9 mx-auto mb-2 rounded-xl bg-royal-gold/15 border border-royal-gold/30 flex items-center justify-center text-royal-gold group-hover:scale-110 transition-transform">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <div class="text-2xl sm:text-3xl font-black gold-gradient-text" id="stat-ambassadors">22</div>
+                        <div class="text-xs font-semibold text-gray-400 mt-0.5">سفير جودة</div>
+                    </div>
+                    <div class="group bg-royal-surface/90 hover:bg-royal-surface border border-royal-gold/30 hover:border-royal-gold rounded-2xl p-3.5 sm:p-4 text-center transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                        <div class="w-9 h-9 mx-auto mb-2 rounded-xl bg-royal-gold/15 border border-royal-gold/30 flex items-center justify-center text-royal-gold group-hover:scale-110 transition-transform">
+                            <i data-lucide="building-2" class="w-5 h-5"></i>
+                        </div>
+                        <div class="text-2xl sm:text-3xl font-black gold-gradient-text" id="stat-buildings">3</div>
+                        <div class="text-xs font-semibold text-gray-400 mt-0.5">مباني دراسية</div>
+                    </div>
+                    <div class="group bg-royal-surface/90 hover:bg-royal-surface border border-royal-gold/30 hover:border-royal-gold rounded-2xl p-3.5 sm:p-4 text-center transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                        <div class="w-9 h-9 mx-auto mb-2 rounded-xl bg-royal-gold/15 border border-royal-gold/30 flex items-center justify-center text-royal-gold group-hover:scale-110 transition-transform">
+                            <i data-lucide="door-open" class="w-5 h-5"></i>
+                        </div>
+                        <div class="text-2xl sm:text-3xl font-black gold-gradient-text" id="stat-rooms">16</div>
+                        <div class="text-xs font-semibold text-gray-400 mt-0.5">فصل ولجنة</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- شريط الأدوات التفاعلي (Controls Bar) -->
+        <section class="glass-panel rounded-2xl p-4 sm:p-5 mb-8 no-print animate-stagger" style="animation-delay: 0.15s;">
+            <div class="flex flex-col xl:flex-row gap-4 justify-between items-stretch xl:items-center">
+                
+                <!-- أزرار الفلترة حسب المبنى -->
+                <div class="flex flex-wrap items-center gap-2.5" id="filter-buttons">
+                    <button onclick="setBuildingFilter('all')" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-sm font-extrabold transition-all duration-300 gold-gradient-bg text-royal-black shadow-gold-medal">
+                        الكل (3 مباني)
+                    </button>
+                    <button onclick="setBuildingFilter('b1')" data-filter="b1" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 bg-royal-surface/90 text-gray-300 border border-royal-gold/25 hover:border-royal-gold hover:text-royal-goldLight">
+                        مبنى أولى
+                    </button>
+                    <button onclick="setBuildingFilter('b2')" data-filter="b2" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 bg-royal-surface/90 text-gray-300 border border-royal-gold/25 hover:border-royal-gold hover:text-royal-goldLight">
+                        مبنى تانية
+                    </button>
+                    <button onclick="setBuildingFilter('b3')" data-filter="b3" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 bg-royal-surface/90 text-gray-300 border border-royal-gold/25 hover:border-royal-gold hover:text-royal-goldLight">
+                        مبنى تالتة
+                    </button>
+                </div>
+
+                <!-- مربع البحث الفوري -->
+                <div class="relative flex-grow max-w-md">
+                    <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-royal-gold">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        oninput="handleSearch(this.value)"
+                        placeholder="ابحث باسم السفير أو الفصل (مثال: أحمد، C6، B1)..." 
+                        class="w-full bg-royal-black/90 border border-royal-gold/35 rounded-xl py-2.5 pr-10 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-royal-gold focus:ring-2 focus:ring-royal-gold/30 transition-all"
+                    >
+                    <button id="clear-search" onclick="clearSearch()" class="hidden absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400 hover:text-royal-gold transition-colors">
+                        <i data-lucide="x-circle" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="gold-divider my-4"></div>
+
+            <!-- صف الإجراءات الرسمية -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="inline-flex items-center gap-2 text-xs sm:text-sm text-royal-goldLight font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-royal-gold animate-pulse"></span>
+                    <span>توزيعة نهائية موحدة ومعتمدة من قيادة الفريق (Leader)</span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="copyForWhatsApp()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-extrabold gold-gradient-bg text-royal-black shadow-gold-medal transition-all duration-200 active:scale-95 hover:scale-[1.02]">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>نسخ التوزيعة للواتساب</span>
+                    </button>
+
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-royal-surface hover:bg-royal-gold/15 text-gray-200 hover:text-royal-goldLight border border-royal-gold/30 hover:border-royal-gold transition-all duration-200 active:scale-95">
+                        <i data-lucide="printer" class="w-4 h-4 text-royal-gold"></i>
+                        <span>طباعة / PDF</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- منطقة عرض البطاقات (Buildings Container) -->
+        <main id="buildings-container" class="space-y-9">
+            <!-- يتم توليد البطاقات ديناميكياً عبر JavaScript -->
+        </main>
+
+        <!-- رسالة في حال عدم وجود نتائج بحث -->
+        <div id="empty-state" class="hidden glass-panel rounded-3xl p-12 text-center my-8 animate-stagger">
+            <div class="w-16 h-16 rounded-2xl bg-royal-gold/15 border border-royal-gold/40 flex items-center justify-center mx-auto mb-4 text-royal-gold shadow-gold-glow">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">لا توجد نتائج مطابقة لبحثك</h3>
+            <p class="text-gray-400 text-sm mb-5">تأكد من كتابة اسم السفير أو رمز الفصل بشكل صحيح (مثال: A2 أو C6).</p>
+            <button onclick="clearSearch()" class="px-6 py-2.5 rounded-xl gold-gradient-bg text-royal-black font-extrabold text-sm shadow-gold-medal">
+                عرض جميع السفراء والفصول
+            </button>
+        </div>
+
+        <!-- تذييل الصفحة -->
+        <footer class="mt-14 pt-6 border-t border-royal-gold/20 text-center text-xs sm:text-sm text-gray-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-royal-gold"></i>
+                <span>نظام إدارة وتوزيع سفراء الجودة • الإصدار الملكي</span>
+            </div>
+            <div class="text-royal-gold font-semibold">تم التحقق من تطبيق قاعدة عدم التكرار بنسبة 100%</div>
+        </footer>
+
+    </div>
+
+    <!-- كود JavaScript لإدارة البيانات، الأنيميشن ثلاثي الأبعاد، الجزيئات الذهبية، والمؤثرات -->
+    <script>
+        /**
+         * البيانات الأساسية المعتمدة للتوزيعة الأسبوعية الجديدة
+         */
+        const OFFICIAL_DATA = [
+            {
+                id: 'b1',
+                title: 'مبنى أولى',
+                subtitle: '8 سفراء • 4 مجموعات إشرافية',
+                icon: 'school',
+                teams: [
+                    {
+                        id: 't1',
+                        members: ['ندى محمد', 'ملك'],
+                        rooms: ['A2', 'A4'],
+                        prevBuildingId: 'b2',
+                        prevLocation: 'مبنى تانية (B1)'
+                    },
+                    {
+                        id: 't2',
+                        members: ['شهد أشرف', 'عبد الرحمن'],
+                        rooms: ['A3', 'A5'],
+                        prevBuildingId: 'b2',
+                        prevLocation: 'مبنى تانية (B2)'
+                    },
+                    {
+                        id: 't3',
+                        members: ['هنا', 'محمد سامح'],
+                        rooms: ['A7', 'C6'],
+                        prevBuildingId: 'b2',
+                        prevLocation: 'مبنى تانية (B3)'
+                    },
+                    {
+                        id: 't4',
+                        members: ['ياسمين', 'عبد الرحمن'],
+                        rooms: ['A1', 'A6'],
+                        prevBuildingId: 'b2',
+                        prevLocation: 'مبنى تانية (B4)'
+                    }
+                ]
+            },
+            {
+                id: 'b2',
+                title: 'مبنى تانية',
+                subtitle: '8 سفراء • 4 مجموعات إشرافية',
+                icon: 'building-2',
+                teams: [
+                    {
+                        id: 't5',
+                        members: ['محمود أبو دبش', 'سلمى الشربيني'],
+                        rooms: ['B1'],
+                        prevBuildingId: 'b3',
+                        prevLocation: 'مبنى تالتة (C3)'
+                    },
+                    {
+                        id: 't6',
+                        members: ['جومانة عمرو', 'أدهم'],
+                        rooms: ['B2'],
+                        prevBuildingId: 'b3',
+                        prevLocation: 'مبنى تالتة (C2 , C1)'
+                    },
+                    {
+                        id: 't7',
+                        members: ['صبري عبد الله', 'عمار محمود'],
+                        rooms: ['B3'],
+                        prevBuildingId: 'b3',
+                        prevLocation: 'مبنى تالتة (C4 , C5)'
+                    },
+                    {
+                        id: 't8',
+                        members: ['شاهندا', 'إيفان'],
+                        rooms: ['B4'],
+                        prevBuildingId: 'b1',
+                        prevLocation: 'مبنى أولى (A1 , A6)'
+                    }
+                ]
+            },
+            {
+                id: 'b3',
+                title: 'مبنى تالتة',
+                subtitle: '6 سفراء • 3 مجموعات إشرافية',
+                icon: 'landmark',
+                teams: [
+                    {
+                        id: 't9',
+                        members: ['إيمان محمد', 'إبراهيم فتحي'],
+                        rooms: ['C3'],
+                        prevBuildingId: 'b1',
+                        prevLocation: 'مبنى أولى (A2 , A4)'
+                    },
+                    {
+                        id: 't10',
+                        members: ['رحمة حسام', 'كريم وليد'],
+                        rooms: ['C2', 'C1'],
+                        prevBuildingId: 'b1',
+                        prevLocation: 'مبنى أولى (A3 , A5)'
+                    },
+                    {
+                        id: 't11',
+                        members: ['أحمد عويس', 'هناء'],
+                        rooms: ['C4', 'C5'],
+                        prevBuildingId: 'b1',
+                        prevLocation: 'مبنى أولى (A7 , C6)'
+                    }
+                ]
+            }
+        ];
+
+        const currentData = OFFICIAL_DATA;
+        let activeFilter = 'all';
+        let searchQuery = '';
+
+        /**
+         * تهيئة خلفية الجزيئات الذهبية المتلألئة (Floating Gold Dust Canvas)
+         */
+        function initGoldParticles() {
+            const canvas = document.getElementById('gold-particles-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            const particleCount = Math.min(65, Math.floor((width * height) / 22000));
+            const particles = [];
+
+            const goldColors = [
+                'rgba(212, 175, 55, ',
+                'rgba(249, 231, 159, ',
+                'rgba(255, 243, 176, ',
+                'rgba(170, 130, 32, '
+            ];
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 2.1 + 0.6,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: -(Math.random() * 0.45 + 0.15),
+                    alpha: Math.random() * 0.6 + 0.2,
+                    alphaSpeed: (Math.random() * 0.012 + 0.004) * (Math.random() > 0.5 ? 1 : -1),
+                    color: goldColors[Math.floor(Math.random() * goldColors.length)]
+                });
+            }
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, width, height);
+
+                for (let p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.alpha += p.alphaSpeed;
+
+                    if (p.alpha <= 0.12 || p.alpha >= 0.85) {
+                        p.alphaSpeed *= -1;
+                    }
+
+                    if (p.y < -10) {
+                        p.y = height + 10;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x < -10) p.x = width + 10;
+                    if (p.x > width + 10) p.x = -10;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color + p.alpha.toFixed(2) + ')';
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = 'rgba(212, 175, 55, 0.5)';
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(animateParticles);
+            }
+
+            animateParticles();
+        }
+
+        /**
+         * تتبع حركة الماوس لتحديث الهالة الضوئية في الخلفية
+         */
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            document.documentElement.style.setProperty('--mouse-x', `${x}%`);
+            document.documentElement.style.setProperty('--mouse-y', `${y}%`);
+        });
+
+        /**
+         * تفعيل تأثير الإمالة ثلاثية الأبعاد (3D Tilt) وبقعة الضوء (Spotlight) على كل بطاقة
+         */
+        function attach3DCardEffects() {
+            const cards = document.querySelectorAll('.team-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+
+                    // تحديث موقع بقعة الضوء الذهبية
+                    card.style.setProperty('--card-x', `${x}px`);
+                    card.style.setProperty('--card-y', `${y}px`);
+
+                    // حساب زوايا الإمالة ثلاثية الأبعاد بلطف
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -5.5;
+                    const rotateY = ((x - centerX) / centerX) * 5.5;
+
+                    card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px) scale(1.015)`;
+                    card.style.boxShadow = '0 22px 45px -10px rgba(212, 175, 55, 0.28), 0 0 20px rgba(212, 175, 55, 0.15)';
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0) scale(1)';
+                    card.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.45)';
+                });
+            });
+        }
+
+        /**
+         * مؤثر صوتي ناعم ومترف عند النسخ للواتساب (Web Audio API بدون ملفات خارجية)
+         */
+        function playLuxuryChime() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const now = ctx.currentTime;
+
+                const notes = [880, 1108.73, 1318.51]; // نغمة توافقية ذهبية هادئة
+                notes.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+
+                    gain.gain.setValueAtTime(0.001, now + idx * 0.06);
+                    gain.gain.exponentialRampToValueAtTime(0.045, now + idx * 0.06 + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 0.45);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + idx * 0.06);
+                    osc.stop(now + idx * 0.06 + 0.5);
+                });
+            } catch (e) {
+                // تجاهل في حال حظر الصوت تلقائياً
+            }
+        }
+
+        /**
+         * دالة تطبيع النصوص العربية لتسهيل البحث
+         */
+        function normalizeArabic(text) {
+            return text
+                .toLowerCase()
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ة/g, 'ه')
+                .replace(/ى/g, 'ي')
+                .trim();
+        }
+
+        /**
+         * عرض البطاقات في الصفحة بناءً على الفلتر والبحث مع أنيميشن الدخول المتتابع
+         */
+        function renderBuildings() {
+            const container = document.getElementById('buildings-container');
+            const emptyState = document.getElementById('empty-state');
+            container.innerHTML = '';
+
+            const normalizedQuery = normalizeArabic(searchQuery);
+            let totalVisibleTeams = 0;
+            let globalStaggerIndex = 0;
+
+            currentData.forEach((building, bIdx) => {
+                if (activeFilter !== 'all' && building.id !== activeFilter) {
+                    return;
+                }
+
+                const filteredTeams = building.teams.filter(team => {
+                    if (!normalizedQuery) return true;
+                    const membersMatch = team.members.some(m => normalizeArabic(m).includes(normalizedQuery));
+                    const roomsMatch = team.rooms.some(r => normalizeArabic(r).includes(normalizedQuery));
+                    const buildingMatch = normalizeArabic(building.title).includes(normalizedQuery);
+                    return membersMatch || roomsMatch || buildingMatch;
+                });
+
+                if (filteredTeams.length === 0) {
+                    return;
+                }
+
+                totalVisibleTeams += filteredTeams.length;
+                const ambassadorsCount = filteredTeams.reduce((acc, t) => acc + t.members.length, 0);
+
+                const buildingEl = document.createElement('section');
+                buildingEl.className = 'building-card glass-panel rounded-3xl p-5 sm:p-8 relative overflow-hidden animate-stagger';
+                buildingEl.style.animationDelay = `${0.08 * bIdx}s`;
+
+                const teamsHTML = filteredTeams.map((team, idx) => {
+                    globalStaggerIndex++;
+                    const delay = Math.min(0.06 * globalStaggerIndex, 0.75);
+                    return createTeamCardHTML(team, idx + 1, delay);
+                }).join('');
+
+                buildingEl.innerHTML = `
+                    <!-- لمعة زاوية ذهبية -->
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-royal-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-royal-gold/25 relative z-10">
+                        <div class="flex items-center gap-4">
+                            <div class="w-13 h-13 p-3 rounded-2xl gold-gradient-bg flex items-center justify-center text-royal-black shadow-gold-medal shrink-0">
+                                <i data-lucide="${building.icon}" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-black text-white tracking-wide">${building.title}</h2>
+                                <p class="text-xs sm:text-sm text-royal-goldLight/90 font-medium mt-0.5">
+                                    ${ambassadorsCount} سفراء • ${filteredTeams.length} مجموعات إشرافية
+                                </p>
+                            </div>
+                        </div>
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-xs font-bold self-start sm:self-center shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                            <span>تم التدوير بنجاح</span>
+                        </div>
+                    </div>
+
+                    <!-- شبكة بطاقات الثنائيات -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 relative z-10">
+                        ${teamsHTML}
+                    </div>
+                `;
+
+                container.appendChild(buildingEl);
+            });
+
+            if (totalVisibleTeams === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            lucide.createIcons();
+            attach3DCardEffects();
+        }
+
+        /**
+         * توليد كود HTML لبطاقة الثنائي الواحد بتصميم فاخر
+         */
+        function createTeamCardHTML(team, index, delay) {
+            const roomsBadges = team.rooms.map(room => `
+                <span class="room-badge inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-sm font-black gold-gradient-bg text-royal-black shadow-gold-medal">
+                    <i data-lucide="door-closed" class="w-3.5 h-3.5"></i>
+                    <span>فصل ${room}</span>
+                </span>
+            `).join('');
+
+            return `
+                <div class="team-card-wrapper animate-stagger" style="animation-delay: ${delay}s;">
+                    <div class="team-card group h-full">
+                        <div class="card-spotlight"></div>
+                        <div class="team-card-inner flex flex-col justify-between">
+                            <div>
+                                <!-- الصف العلوي: أسماء السفراء + شارات الفصول -->
+                                <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+                                    <div class="space-y-2.5">
+                                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-royal-gold/10 border border-royal-gold/25 text-[11px] text-royal-gold font-extrabold tracking-wider">
+                                            <i data-lucide="award" class="w-3 h-3"></i>
+                                            <span>مجموعة #${index}</span>
+                                        </div>
+                                        <div class="flex flex-col gap-2">
+                                            ${team.members.map(member => `
+                                                <div class="flex items-center gap-2.5">
+                                                    <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-royal-gold/25 to-royal-goldDark/10 border border-royal-gold/40 flex items-center justify-center text-royal-goldLight shrink-0 group-hover:scale-105 transition-transform">
+                                                        <i data-lucide="user-check" class="w-4 h-4"></i>
+                                                    </div>
+                                                    <span class="text-base sm:text-lg font-extrabold text-white group-hover:text-royal-goldBright transition-colors">
+                                                        ${member}
+                                                    </span>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+
+                                    <!-- شارات الفصول المسؤولة -->
+                                    <div class="flex flex-wrap gap-2 justify-end">
+                                        ${roomsBadges}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ملاحظة الأسبوع السابق لإثبات عدم التكرار -->
+                            <div class="pt-3.5 mt-3 border-t border-royal-gold/15 flex items-center justify-between gap-2 text-xs text-gray-400 prev-badge">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="history" class="w-3.5 h-3.5 text-royal-gold shrink-0"></i>
+                                    <span>الأسبوع الماضي: <strong class="text-gray-200 font-semibold">${team.prevLocation}</strong></span>
+                                </div>
+                                <span class="text-[11px] text-royal-gold/80 font-bold">مُعتمد ✓</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * تغيير فلتر المبنى
+         */
+        function setBuildingFilter(filterId) {
+            activeFilter = filterId;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === filterId) {
+                    btn.className = 'filter-btn active px-4 py-2.5 rounded-xl text-sm font-extrabold transition-all duration-300 gold-gradient-bg text-royal-black shadow-gold-medal';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 bg-royal-surface/90 text-gray-300 border border-royal-gold/25 hover:border-royal-gold hover:text-royal-goldLight';
+                }
+            });
+
+            renderBuildings();
+        }
+
+        /**
+         * التعامل مع البحث الفوري
+         */
+        function handleSearch(val) {
+            searchQuery = val;
+            const clearBtn = document.getElementById('clear-search');
+            if (val.trim().length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderBuildings();
+        }
+
+        /**
+         * مسح البحث
+         */
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            input.value = '';
+            handleSearch('');
+            input.focus();
+        }
+
+        /**
+         * نسخ التوزيعة الرسمية المعتمدة كنص منسق جاهز للإرسال على الواتساب
+         */
+        function copyForWhatsApp() {
+            let text = `✨ *التوزيعة الأسبوعية الرسمية المعتمدة - سفراء الجودة* ✨\n`;
+            text += `📌 _جدول موحد وملزم لجميع السفراء_\n`;
+            text += `━━━━━━━━━━━━━━━━━━━━\n\n`;
+
+            currentData.forEach(building => {
+                text += `🏛️ *${building.title}:*\n`;
+                building.teams.forEach(team => {
+                    const names = team.members.join(' و ');
+                    const roomsText = team.rooms.length > 1 
+                        ? `فصلي (${team.rooms.join(' , ')})` 
+                        : `فصل (${team.rooms[0]})`;
+                    text += `▫️ *${names}* ⬅️ ${roomsText}\n`;
+                });
+                text += `\n`;
+            });
+
+            text += `━━━━━━━━━━━━━━━━━━━━\n`;
+            text += `بالتوفيق لجميع سفراء الجودة 🌟`;
+
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                playLuxuryChime();
+                showToast('تم نسخ التوزيعة منسقة وجاهزة للصق في الواتساب!', 'success');
+            } catch (err) {
+                showToast('حدث خطأ أثناء النسخ، يرجى المحاولة يدوياً.', 'error');
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        /**
+         * عرض إشعار أنيق (Toast Notification)
+         */
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const iconName = type === 'success' ? 'check-circle-2' : (type === 'error' ? 'alert-circle' : 'info');
+            
+            toast.className = 'pointer-events-auto flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-royal-surface/95 backdrop-blur-xl border border-royal-gold text-white shadow-gold-hover transform transition-all duration-300 translate-y-4 opacity-0';
+            toast.innerHTML = `
+                <div class="w-8 h-8 rounded-xl gold-gradient-bg flex items-center justify-center text-royal-black shrink-0">
+                    <i data-lucide="${iconName}" class="w-4 h-4"></i>
+                </div>
+                <span class="text-sm font-bold text-royal-goldBright">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // تشغيل الجزيئات الذهبية والعرض المبدئي عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            initGoldParticles();
+            renderBuildings();
+        });
+    </script>
+</body>
+</html>
